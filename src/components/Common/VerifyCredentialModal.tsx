@@ -114,7 +114,7 @@ export function VerifyCredentialModal({
               </div>
               <EduIDButton
                 id="verify-webauthn-token-modal-close-link"
-                buttonstyle="link verbatim"
+                buttonstyle="link normal-case"
                 onClick={() => setShowVerifyWebauthnModal(false)}
               >
                 <FormattedMessage
