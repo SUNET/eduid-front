@@ -383,30 +383,36 @@ test("refreshes the status after sending, so the countdown reflects the code tha
   expect(getCount).toBeGreaterThanOrEqual(2);
 });
 
+// Shared handlers for the login page and reset password status
+const idpNextHandler = http.post("https://idp.eduid.docker/services/idp/next", async ({ request }) => {
+  const body = (await request.json()) as LoginNextRequest;
+  if (body.ref != ref) {
+    return new Response(null, { status: 400 });
+  }
+  const payload: LoginNextResponse = { action: "USERNAMEPASSWORD", target: "/foo" };
+  return HttpResponse.json({ type: "test response", payload });
+});
+
+const resetPasswordStateHandler = http.get("https://idp.eduid.docker/services/reset-password/", () =>
+  HttpResponse.json({ type: "test success", payload: makeResetPasswordPayload() }),
+);
+
+// Log in page -> type e-mail -> "forgot password" -> click "send e-mail"
+async function sendResetPasswordEmail() {
+  await waitFor(() => expect(screen.getByRole("heading")).toHaveTextContent("Log in"));
+  await user.type(screen.getByRole("textbox"), email);
+  await user.click(screen.getByRole("link", { name: /^forgot/i }));
+  await waitFor(() => expect(screen.getByRole("heading")).toHaveTextContent("Start account recovery process"));
+  await user.click(screen.getByRole("button", { name: /^send e-mail/i }));
+}
+
 test("shows the user-not-found message when the backend can't find the user", async () => {
   mswServer.use(
-    http.post("https://idp.eduid.docker/services/idp/next", async ({ request }) => {
-      const body = (await request.json()) as LoginNextRequest;
-      if (body.ref != ref) {
-        return new Response(null, { status: 400 });
-      }
-      const payload: LoginNextResponse = {
-        action: "USERNAMEPASSWORD",
-        target: "/foo",
-      };
-      return HttpResponse.json({ type: "test response", payload: payload });
-    }),
-    http.get("https://idp.eduid.docker/services/reset-password/", () => {
-      const payload = makeResetPasswordPayload();
-      return HttpResponse.json({ type: "test success", payload: payload });
-    }),
-    http.post("https://idp.eduid.docker/services/reset-password/", () => {
-      return HttpResponse.json({
-        type: "test_FAIL",
-        error: true,
-        payload: { message: "resetpw.user-not-found" },
-      });
-    }),
+    idpNextHandler,
+    resetPasswordStateHandler,
+    http.post("https://idp.eduid.docker/services/reset-password/", () =>
+      HttpResponse.json({ type: "test_FAIL", error: true, payload: { message: "resetpw.user-not-found" } }),
+    ),
   );
 
   render(<IndexMain />, {
@@ -414,25 +420,11 @@ test("shows the user-not-found message when the backend can't find the user", as
     state: {
       ...loginTestState,
       intl: { locale: "en", messages: sourceMessages },
-      resetPassword: {
-        ...loginTestState.resetPassword,
-        captcha_completed: true,
-      },
+      resetPassword: { ...loginTestState.resetPassword, captcha_completed: true },
     },
   });
 
-  await waitFor(() => {
-    expect(screen.getByRole("heading")).toHaveTextContent("Log in");
-  });
-
-  await user.type(screen.getByRole("textbox"), email);
-  await user.click(screen.getByRole("link", { name: /^forgot/i }));
-
-  await waitFor(() => {
-    expect(screen.getByRole("heading")).toHaveTextContent("Start account recovery process");
-  });
-
-  await user.click(screen.getByRole("button", { name: /^send e-mail/i }));
+  await sendResetPasswordEmail();
 
   await waitFor(() => {
     // regex with ^...$ for exact match (a plain string only checks substring)
