@@ -4,7 +4,7 @@ export const apiResponses = {
   "resetpw.user-not-found": (
     <FormattedMessage
       id="resetpw.user-not-found"
-      defaultMessage="If the address is registered, a message with instructions to reset the password has been sent."
+      defaultMessage="If the address is registered, a message with instructions to reset the password will be sent."
     />
   ),
 
