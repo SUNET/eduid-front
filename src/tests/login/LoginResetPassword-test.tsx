@@ -429,7 +429,7 @@ test("shows the user-not-found message when the backend can't find the user", as
   await waitFor(() => {
     // regex with ^...$ for exact match (a plain string only checks substring)
     expect(screen.getByRole("alert")).toHaveTextContent(
-      /^If the address is registered, a message with instructions to reset the password has been sent\.$/,
+      /^If the address is registered, a message with instructions to reset the password will be sent\.$/,
     );
   });
 });
