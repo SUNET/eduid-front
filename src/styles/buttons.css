@@ -46,7 +46,7 @@ button.primary:not(:disabled, .disabled):hover {
   padding: 0 1.125rem;
 
   &.sm {
-    padding: 0.5rem 1rem;
+    padding: 0.35rem 1rem;
     font-size: 13px;
     min-width: fit-content;
     width: auto;
@@ -54,6 +54,7 @@ button.primary:not(:disabled, .disabled):hover {
     margin-top: 0;
     margin-bottom: 0;
     letter-spacing: 1px;
+    min-height: 33px;
   }
 }
 
@@ -71,7 +72,7 @@ button.secondary:not(:disabled, .disabled):hover {
 
   /* Login, Logout, Register button in Header */
   &.sm {
-    padding: 0.5rem 1rem;
+    padding: 0.35rem 1rem;
     font-size: 13px;
     min-width: fit-content;
     width: auto;
@@ -79,6 +80,7 @@ button.secondary:not(:disabled, .disabled):hover {
     margin-top: 0;
     margin-bottom: 0;
     letter-spacing: 1px;
+    min-height: 33px;
   }
 }
 
@@ -209,6 +211,24 @@ button.icon {
   span {
     text-align: left;
     line-height: var(--line-height);
+  }
+}
+
+/* digital ID option buttons (small, icon, normal-case) */
+.digital-id-option .buttons button.primary.sm {
+  align-self: center;
+  height: 33px;
+  padding: 0 1rem;
+
+  img.circle-icon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  span {
+    display: inline-block;
+    line-height: normal;
+    vertical-align: middle;
   }
 }
 
@@ -425,8 +445,4 @@ button.flex {
     width: auto;
     padding-right: 10px;
   }
-}
-
-button.normal-case {
-  text-transform: none;
 }

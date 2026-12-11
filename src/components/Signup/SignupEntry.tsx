@@ -218,7 +218,7 @@ export function SignupEntry() {
                 </div>
                 <div className="buttons">
                   <EduIDButton
-                    buttonstyle="primary sm normal-case"
+                    buttonstyle="primary sm icon normal-case"
                     id="signup-bankid"
                     disabled={isLoading}
                     onClick={() => handleExternalMfa("bankid")}
@@ -227,7 +227,7 @@ export function SignupEntry() {
                     <span>BankID</span>
                   </EduIDButton>
                   <EduIDButton
-                    buttonstyle="primary sm normal-case"
+                    buttonstyle="primary sm icon normal-case"
                     id="signup-freja"
                     disabled={isLoading}
                     onClick={() => handleExternalMfa("freja")}
@@ -237,7 +237,7 @@ export function SignupEntry() {
                   </EduIDButton>
                   {oidceid_service_url && (
                     <EduIDButton
-                      buttonstyle="primary sm normal-case"
+                      buttonstyle="primary sm icon normal-case"
                       id="signup-sverigeid"
                       disabled={isLoading}
                       onClick={() => handleExternalMfa("sverigeid")}
@@ -268,7 +268,7 @@ export function SignupEntry() {
                 </div>
                 <div className="buttons">
                   <EduIDButton
-                    buttonstyle="primary sm normal-case"
+                    buttonstyle="primary sm icon normal-case"
                     id="signup-eidas"
                     disabled={isLoading}
                     onClick={() => handleExternalMfa("eidas")}
@@ -303,7 +303,7 @@ export function SignupEntry() {
 
                 <div className="buttons">
                   <EduIDButton
-                    buttonstyle="primary sm normal-case"
+                    buttonstyle="primary sm icon normal-case"
                     id="signup-freja-eid"
                     disabled={isLoading}
                     onClick={() => handleExternalMfa("freja_eid")}
